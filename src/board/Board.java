@@ -15,7 +15,7 @@ public class Board {
         for(int x=1;x<9;x++){  //initialization white pawns
             board[2][x].setFigure(new Pawn(false));
         }
-        for(int x=1;x<9;x++){  //initialization white pawns
+        for(int x=1;x<9;x++){  //initialization black pawns
             board[7][x].setFigure(new Pawn(true));
         }
         board[1][1].setFigure(new Rook(false));
@@ -54,6 +54,11 @@ public class Board {
 
 
         return display.toString();
+
+    }
+    public void move(Coordinates from, Coordinates to){
+        board[to.number()][to.letter()].setFigure(board[from.number()][from.letter()].getFigure());
+        board[from.number()][from.letter()].setFigure(null);
 
     }
 }

@@ -20,6 +20,10 @@ public class Square {
         this.figure = figure;
     }
 
+    public Figure getFigure() {
+        return figure;
+    }
+
     @Override
     public String toString() {
         if (figure==null)
